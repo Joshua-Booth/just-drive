@@ -1,0 +1,53 @@
+# Folders Unity regenerates on import and build
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+.utmp/
+
+# Scenes the test runner leaves behind when a run is interrupted
+/[Aa]ssets/InitTestScene*.unity*
+
+# Editor plugins Rider adds on its own
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# Project and solution files Unity regenerates for code editors
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Crash reports and build output
+sysinfo.txt
+mono_crash.*
+crashlytics-build.properties
+*.apk
+*.aab
+*.app
+/*.unitypackage
+
+# Node tooling for commit linting
+node_modules/
+
+# Local settings
+.claude/settings.local.json
+.DS_Store
