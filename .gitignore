@@ -1,0 +1,45 @@
+# Folders Unity regenerates on import and build
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Project and solution files Unity regenerates for code editors
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Crash reports and build output
+sysinfo.txt
+crashlytics-build.properties
+*.apk
+*.aab
+*.app
+/*.unitypackage
+
+# Node tooling for commit linting
+node_modules/
+
+# Local settings
+.claude/settings.local.json
+.DS_Store
