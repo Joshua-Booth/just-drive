@@ -81,7 +81,7 @@ public class CarController : MonoBehaviour
         // Make the wheels rotate
         foreach (GameObject mesh in meshes)
         {
-            mesh.transform.Rotate(rb.velocity.magnitude * (transform.InverseTransformDirection(rb.velocity).z >= 0 ? 1 : -1 ) / (2 * Mathf.PI * 0.6f), 0f, 0f);
+            mesh.transform.Rotate(rb.linearVelocity.magnitude * (transform.InverseTransformDirection(rb.linearVelocity).z >= 0 ? 1 : -1 ) / (2 * Mathf.PI * 0.6f), 0f, 0f);
         }
     }
 
@@ -106,7 +106,7 @@ public class CarController : MonoBehaviour
         else if (collision.collider.tag == "Border")
         {
             seconds = 0;
-            rb.velocity = Vector3.zero;
+            rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
 
             // Turn the car around
@@ -153,12 +153,12 @@ public class CarController : MonoBehaviour
     {
         Invoke("increaseDifficulty", interval);
 
-        var speed = transform.InverseTransformVector(rb.velocity).z;
+        var speed = transform.InverseTransformVector(rb.linearVelocity).z;
 
         // Keep the car moving
-        if (rb.velocity.magnitude < 0.5f && im.throttle < 1)
+        if (rb.linearVelocity.magnitude < 0.5f && im.throttle < 1)
         {
-            rb.velocity = new Vector3(0, 0, (speed + 1) * speedDifficulty);
+            rb.linearVelocity = new Vector3(0, 0, (speed + 1) * speedDifficulty);
         }
 
         // Toggle car headlights
