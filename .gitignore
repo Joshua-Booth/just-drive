@@ -8,6 +8,13 @@
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
 /[Rr]ecordings/
+.utmp/
+
+# Scenes the test runner leaves behind when a run is interrupted
+/[Aa]ssets/InitTestScene*.unity*
+
+# Editor plugins Rider adds on its own
+/[Aa]ssets/Plugins/Editor/JetBrains*
 
 # Project and solution files Unity regenerates for code editors
 .vs/
@@ -31,6 +38,7 @@
 
 # Crash reports and build output
 sysinfo.txt
+mono_crash.*
 crashlytics-build.properties
 *.apk
 *.aab
