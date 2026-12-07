@@ -60,6 +60,8 @@ public class CarController : MonoBehaviour
         {
             rb.centerOfMass = cm.localPosition;
         }
+
+        InvokeRepeating(nameof(increaseDifficulty), interval, interval);
     }
 
     // Used instead of Update() as there is more vehicle physics being calculated per frame
@@ -151,8 +153,6 @@ public class CarController : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        Invoke("increaseDifficulty", interval);
-
         var speed = transform.InverseTransformVector(rb.linearVelocity).z;
 
         // Keep the car moving
