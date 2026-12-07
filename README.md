@@ -80,8 +80,3 @@ or
 ```
 $ ./"Just Drive.exe"
 ```
-
-
-## Author
-
-* [Joshua Booth](https://github.com/Joshua-Booth)
