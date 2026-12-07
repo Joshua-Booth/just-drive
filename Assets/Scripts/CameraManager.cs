@@ -17,8 +17,8 @@ public class CameraManager : MonoBehaviour
 
     void LateUpdate()
     {
-        // Hold the camera still while paused, so moving the mouse to resume doesn't turn it
-        if (Time.timeScale > 0f)
+        // Stop the camera moving while paused
+        if (Time.timeScale > 0)
         {
             CamControl();
         }

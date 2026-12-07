@@ -61,7 +61,8 @@ public class CarController : MonoBehaviour
             rb.centerOfMass = cm.localPosition;
         }
 
-        InvokeRepeating(nameof(increaseDifficulty), interval, interval);
+        // Increase the difficulty every interval
+        InvokeRepeating("increaseDifficulty", interval, interval);
     }
 
     // Used instead of Update() as there is more vehicle physics being calculated per frame

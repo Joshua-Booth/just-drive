@@ -28,23 +28,26 @@ public class UIManager : MonoBehaviour
 
     void OnGUI()
     {
+        // Hide the needle while paused
         if (Game.isPaused)
         {
             return;
         }
 
-        // Size the needle from the dial's rect on screen, which the canvas scales with the window
-        var dialCorners = new Vector3[4];
-        speedometer.GetWorldCorners(dialCorners);
-        float dialSize = dialCorners[2].x - dialCorners[0].x;
-        Vector2 dialCentre = (dialCorners[0] + dialCorners[2]) / 2;
-        float speedometerNeedleSizeX = dialSize * 0.05f;
-        float speedometerNeedleSizeY = dialSize * 0.35f;
+        // Calculate the desired rects and the GUI size
+        Vector3[] speedometerCorners = new Vector3[4];
+        speedometer.GetWorldCorners(speedometerCorners);
+        float speedometerMainSize = speedometerCorners[2].x - speedometerCorners[0].x;
+        Vector2 speedometerCenter = (speedometerCorners[0] + speedometerCorners[2]) / 2;
+        float speedometerNeedleSizeX = speedometerMainSize * 0.05f;
+        float speedometerNeedleSizeY = speedometerMainSize * 0.35f;
 
-        // GUI coordinates start at the top of the screen, and the canvas's at the bottom
-        needlePivot = new Vector2(dialCentre.x, Screen.height - dialCentre.y);
-        speedometerNeedleRect = new Rect(needlePivot.x - (speedometerNeedleSizeX / 2), needlePivot.y - speedometerNeedleSizeY,
+        speedometerNeedleRect = new Rect(speedometerCenter.x - (speedometerNeedleSizeX / 2),
+                                         Screen.height - speedometerCenter.y - (speedometerNeedleSizeY),
                                          speedometerNeedleSizeX, speedometerNeedleSizeY);
+
+        // Pivot rotation Vector2
+        needlePivot = new Vector2(speedometerNeedleRect.x + (speedometerNeedleSizeX / 2), speedometerNeedleRect.y + (speedometerNeedleSizeY));
 
         // zero_angle is the angle of the needle, when the vehicle is not moving
         if (!(_speed > 180))
