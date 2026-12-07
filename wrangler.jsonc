@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "just-drive",
+  "compatibility_date": "2026-12-01",
+  // Serve the web build as plain static files, with no Worker script in front of them
+  "assets": {
+    "directory": "./Builds/web"
+  }
+}

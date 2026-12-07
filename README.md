@@ -54,6 +54,17 @@ The build uses Brotli with the decompression fallback, so any static host can se
 
 Note: browsers won't load the game from a `file://` address, so serve the folder over HTTP to try it, for example with `python3 -m http.server -d Builds/web` and then <http://localhost:8000>.
 
+### Deploying
+
+The web build is hosted on Cloudflare Workers as static files. Build it first, then upload the `Builds/web` folder:
+
+```sh
+pnpm wrangler login # once, to sign in to Cloudflare
+pnpm run deploy
+```
+
+Cloudflare rejects any file over 25 MiB, so keep an eye on `Build/web.data.unityweb` as the game grows.
+
 ### Building for desktop
 
 In the editor, open File > Build Profiles, pick Windows or macOS and build.
