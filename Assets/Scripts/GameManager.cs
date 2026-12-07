@@ -16,8 +16,8 @@ public class GameManager : MonoBehaviour
     {
         SetPaused(false);
 
-#if !UNITY_EDITOR && UNITY_WEBGL
-        // Let Cursor.lockState follow the browser, which frees the cursor on Escape
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // Unlock the cursor when Escape is pressed in the browser
         WebGLInput.stickyCursorLock = false;
 #endif
     }
@@ -37,15 +37,17 @@ public class GameManager : MonoBehaviour
             SceneManager.LoadScene("Game");
         }
 
+        // Pause the game in the browser when the cursor is unlocked
         if (Application.platform == RuntimePlatform.WebGLPlayer)
         {
-            // A browser can't quit, so pause while the cursor is free and lock it again on a click
-            bool cursorFree = Cursor.lockState != CursorLockMode.Locked;
-            if (!isGameOver && cursorFree != isPaused)
+            bool isCursorUnlocked = Cursor.lockState != CursorLockMode.Locked;
+
+            if (!isGameOver && isCursorUnlocked != isPaused)
             {
-                SetPaused(cursorFree);
+                SetPaused(isCursorUnlocked);
             }
 
+            // Lock the cursor again when the game is clicked
             if (isPaused && Input.GetMouseButtonDown(0))
             {
                 Cursor.lockState = CursorLockMode.Locked;
@@ -57,12 +59,22 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // Pause or resume the game
     void SetPaused(bool paused)
     {
         isPaused = paused;
-        Time.timeScale = paused ? 0f : 1f;
+        Time.timeScale = paused ? 0 : 1;
         AudioListener.pause = paused;
         Cursor.visible = paused;
-        pausePanel.transform.localScale = paused ? Vector3.one : new Vector3(0f, 1f, 1f);
+
+        // Show or hide the pause panel
+        if (paused)
+        {
+            pausePanel.transform.localScale = new Vector3(1f, 1f);
+        }
+        else
+        {
+            pausePanel.transform.localScale = new Vector3(0f, 1f);
+        }
     }
 }

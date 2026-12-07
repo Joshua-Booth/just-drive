@@ -11,7 +11,7 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
-        // A browser tab can't be quit from inside the game
+        // Hide the exit button in the browser
         if (Application.platform == RuntimePlatform.WebGLPlayer)
         {
             exitButton.SetActive(false);
