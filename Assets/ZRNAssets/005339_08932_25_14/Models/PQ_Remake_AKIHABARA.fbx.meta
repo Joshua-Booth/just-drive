@@ -41079,7 +41079,82 @@ ModelImporter:
   - first:
       95: 9500000
     second: //RootNode
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 005339_08932_25_14_TransP_unitedmat_2
+    second: {fileID: 2100000, guid: 1c9d9820edb7c40f4961e61a47c03422, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 005339_08932_25_14_TransP_unitedmat_8
+    second: {fileID: 2100000, guid: bf0cb918b2ad2441a920fbe8a815d62b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 005339_08932_25_14_TransP_unitedmat_9
+    second: {fileID: 2100000, guid: 8534312279a024403aa3fcbef160fdf1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 005339_08932_L_-90219_0_01_01_424_TransP1
+    second: {fileID: 2100000, guid: f694e8505008d49bfad21c38432347c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 005339_08932_L_1295_0_01_01_3_TransP
+    second: {fileID: 2100000, guid: 52347eadc7235427bb6f0cb964b22c72, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S_TrainFrame1_0001_TransP
+    second: {fileID: 2100000, guid: b51c368c49def4a87b407536f0d8a9c0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: S_TrainFrame1_0002_TransP
+    second: {fileID: 2100000, guid: b5be0c05399384ca8af6ad342375e214, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T_580009_0_TransP
+    second: {fileID: 2100000, guid: c66a23616d1ba4df28fdd96d94b07418, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T_58000A_0_TransP
+    second: {fileID: 2100000, guid: d5ca5bbbc7d2d41c0ab40b79cf751e62, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: s_FootBridgeSide_TransP
+    second: {fileID: 2100000, guid: f0f0c8291380b490983f8171afe74a6a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: s_FootBridgeSide_TransP2
+    second: {fileID: 2100000, guid: 12e67df300cdf42929af6a59123ea9a1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: s_rankan001_TransP2
+    second: {fileID: 2100000, guid: 30e0182f3bbfb4c018fdd18f32c63883, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: s_stripe_TransP2
+    second: {fileID: 2100000, guid: 6f9f31c5ee7a74ffead8a2226a8dfe73, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: s_stripe_TransP3
+    second: {fileID: 2100000, guid: 897ffc3896b1848499875c5118642db6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: s_tetudou_rail_TransP
+    second: {fileID: 2100000, guid: 0a191418598d3425f9fbe31de2b3c99d, type: 2}
   materials:
     materialImportMode: 1
     materialName: 1
