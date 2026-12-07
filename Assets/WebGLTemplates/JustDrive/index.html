@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <link rel="icon" href="data:,">
+    <style>
+      html, body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #111;
+      }
+
+      #unity-canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        outline: none;
+      }
+
+      #loading {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        gap: 12px;
+        color: #ddd;
+        font: 16px/1.4 system-ui, sans-serif;
+        text-align: center;
+      }
+
+      #loading-text {
+        margin: 0;
+      }
+
+      #loading[hidden] {
+        display: none;
+      }
+
+      #progress {
+        width: min(320px, 60vw);
+        height: 4px;
+        border-radius: 2px;
+        background: #333;
+        overflow: hidden;
+      }
+
+      #progress-fill {
+        width: 0;
+        height: 100%;
+        background: #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">
+      <p id="loading-text" role="status">Loading {{{ PRODUCT_NAME }}}</p>
+      <div id="progress" role="progressbar" aria-labelledby="loading-text" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-fill"></div>
+      </div>
+    </div>
+    <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+    <script>
+      const loading = document.querySelector("#loading");
+      const loadingText = document.querySelector("#loading-text");
+      const progressBar = document.querySelector("#progress");
+      const progressFill = document.querySelector("#progress-fill");
+
+      // Unity only rereads the lock state on pointerlockchange, so a refused request would leave
+      // it thinking the cursor is locked. Resending the change keeps the game paused instead.
+      document.addEventListener("pointerlockerror", () => {
+        document.dispatchEvent(new Event("pointerlockchange"));
+      });
+
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+#if PROGRESSIVE_ASSET_LOADING
+        primaryDataUrls: {{{ JSON.stringify(PRIMARY_DATA_FILES) }}},
+        secondaryDataUrls: {{{ JSON.stringify(SECONDARY_DATA_FILES) }}},
+#else
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+#endif
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_WASM
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        autoSyncPersistentDataPath: true,
+        // Browsers refuse pointer lock now and then, such as straight after Escape.
+        // The game stays paused until the next click, so log it instead of showing Unity's alert.
+        errorHandler: (message) => {
+          if (/pointer lock|exited the lock/i.test(message)) {
+            console.warn(message);
+            return true;
+          }
+          return false;
+        },
+      }, (progress) => {
+        const percent = Math.round(progress * 100);
+        progressFill.style.width = percent + "%";
+        progressBar.setAttribute("aria-valuenow", percent);
+      }).then(() => {
+        loading.hidden = true;
+      }).catch((message) => {
+        loadingText.textContent = message;
+        progressBar.hidden = true;
+      });
+    </script>
+  </body>
+</html>
