@@ -240,6 +240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startText: {fileID: 836585804}
+  exitButton: {fileID: 355692813}
 --- !u!1 &355692813
 GameObject:
   m_ObjectHideFlags: 0

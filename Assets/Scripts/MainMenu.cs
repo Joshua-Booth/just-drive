@@ -7,6 +7,16 @@ using UnityEngine.UI;
 public class MainMenu : MonoBehaviour
 {
     public Text startText;
+    public GameObject exitButton;
+
+    void Start()
+    {
+        // A browser tab can't be quit from inside the game
+        if (Application.platform == RuntimePlatform.WebGLPlayer)
+        {
+            exitButton.SetActive(false);
+        }
+    }
 
     public void LoadGame()
     {
