@@ -10328,11 +10328,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
+  m_ReferenceResolution: {x: 1024, y: 768}
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -10401,6 +10401,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Game: {fileID: 693942378}
   speedText: {fileID: 185064321}
+  speedometer: {fileID: 1724435248}
   speedometerNeedleTexture: {fileID: 2800000, guid: f7e98c8d3f3fae34eac0bd8cc752b547, type: 3}
   GameOverPanel: {fileID: 1664958745}
   outOfBoundsText: {fileID: 200458398}
@@ -18126,10 +18127,10 @@ RectTransform:
   - {fileID: 1961673001}
   m_Father: {fileID: 693942376}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1030, y: 770}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1174379526 stripped
 GameObject:
@@ -33645,10 +33646,10 @@ RectTransform:
   - {fileID: 1807511876}
   m_Father: {fileID: 693942376}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1030, y: 770}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1664958747
 MonoBehaviour:
