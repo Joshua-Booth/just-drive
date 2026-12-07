@@ -3,7 +3,7 @@ You cannot slow down and you cannot stop! Drive around the city in this 3D Unity
 
 [Play it in your browser](https://just-drive.joshuabooth.workers.dev).
 
-Note: the game needs a keyboard and mouse, so it won't work on a phone or tablet.
+Note: the game needs a keyboard and mouse.
 
 ### Preview
 
@@ -30,7 +30,7 @@ Note: the game needs a keyboard and mouse, so it won't work on a phone or tablet
 
 ## Requirements
 
-Unity 6000.6.12f1 (Unity 6.6), with Web Build Support for the browser build.
+Unity 6000.6.12f1, with Web Build Support for the browser build.
 
 ## Installation
 
@@ -40,38 +40,34 @@ cd just-drive
 pnpm install
 ```
 
-`pnpm install` sets up the commit hooks, which check each commit message against the project's gitmoji style.
-
 ## Usage
 
-Open the project in Unity Hub with Unity 6000.6.12f1.
+Open the project in Unity Hub with the correct unity version.
 
 ### Building for the web
 
-In the editor, open File > Build Profiles, pick the WebGL profile and build to `Builds/web`. Or, from the project folder with the Unity CLI:
+Open File > Build Profiles, pick WebGL and build to `Builds/web`. Or, with the Unity CLI:
 
 ```sh
 unity build --profile WebGL -o Builds/web
 ```
 
-The build uses Brotli with the decompression fallback, so any static host can serve the `Builds/web` folder as it is.
-
-Note: browsers won't load the game from a `file://` address, so serve the folder over HTTP to try it, for example with `python3 -m http.server -d Builds/web` and then <http://localhost:8000>.
+Note: browsers won't load the game from a `file://` address, so serve the folder to try it, for example with `python3 -m http.server -d Builds/web`.
 
 ### Deploying
 
-The web build is hosted on Cloudflare Workers as static files. Build it first, then upload the `Builds/web` folder:
+The game is hosted on Cloudflare Workers. After building for the web, run:
 
 ```sh
-pnpm wrangler login # once, to sign in to Cloudflare
+pnpm wrangler login # once
 pnpm run deploy
 ```
 
-Cloudflare rejects any file over 25 MiB, so keep an eye on `Build/web.data.unityweb` as the game grows.
+Note: Cloudflare rejects any file over 25 MiB, so keep an eye on `Build/web.data.unityweb`.
 
 ### Building for desktop
 
-In the editor, open File > Build Profiles, pick Windows or macOS and build.
+Open File > Build Profiles, pick Windows or macOS and build.
 
 ### Running the desktop build
 
