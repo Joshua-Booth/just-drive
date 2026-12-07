@@ -41083,8 +41083,33 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: 005339_08932_25_14_TransP_unitedmat_0
+    second: {fileID: 2100000, guid: a678e81398df646e1b1ef15826ca49f4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 005339_08932_25_14_TransP_unitedmat_1
+    second: {fileID: 2100000, guid: 5be949063ecc54ab7a3db1f481da18e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: 005339_08932_25_14_TransP_unitedmat_2
     second: {fileID: 2100000, guid: 1c9d9820edb7c40f4961e61a47c03422, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 005339_08932_25_14_TransP_unitedmat_5
+    second: {fileID: 2100000, guid: 28c16982a0e304c65b0f3ad40bdd2a0d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 005339_08932_25_14_TransP_unitedmat_6
+    second: {fileID: 2100000, guid: 7f90e7514c6914b43868c168537fd19f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: 005339_08932_25_14_TransP_unitedmat_7
+    second: {fileID: 2100000, guid: cc0d940a9b97d45c48a17d225bbc5096, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
