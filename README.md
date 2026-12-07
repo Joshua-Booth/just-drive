@@ -1,6 +1,10 @@
 # Just Drive
 You cannot slow down and you cannot stop! Drive around the city in this 3D Unity game.
 
+[Play it in your browser](https://just-drive.joshuabooth.workers.dev).
+
+Note: the game needs a keyboard and mouse, so it won't work on a phone or tablet.
+
 ### Preview
 
 ![Just Drive Preview](preview.PNG)
